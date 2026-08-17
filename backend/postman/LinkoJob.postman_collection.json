@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "LinkoJob Analytics API",
+    "description": "Collection Postman pour l'API LinkoJob Analytics (Node.js/Express/MongoDB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "jobId", "value": "" },
+    { "key": "companyId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Statistiques globales", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/stats" } },
+        { "name": "Répartition par secteur", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/sectors" } },
+        { "name": "Répartition par ville", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/cities" } },
+        { "name": "Répartition par contrat", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/contracts" } },
+        { "name": "Répartition par télétravail", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/remote" } },
+        { "name": "Top entreprises", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/top-companies?limit=10" } },
+        { "name": "Top compétences", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/top-skills?limit=12" } },
+        { "name": "Statistiques salaires", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/salaries" } }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        { "name": "Liste des offres", "request": { "method": "GET", "url": "{{baseUrl}}/jobs?page=1&limit=12" } },
+        { "name": "Recherche + filtres", "request": { "method": "GET", "url": "{{baseUrl}}/jobs?q=developpeur&city=Casablanca&contract=CDI&sort=-postedAt" } },
+        {
+          "name": "Créer une offre",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/jobs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Développeur Full Stack\",\n  \"company\": \"Atlas Digital\",\n  \"city\": \"Casablanca\",\n  \"sector\": \"Informatique\",\n  \"contractType\": \"CDI\",\n  \"salaryMin\": 8000,\n  \"salaryMax\": 12000,\n  \"skills\": [\"React\", \"Node.js\"]\n}"
+            }
+          }
+        },
+        { "name": "Détail d'une offre", "request": { "method": "GET", "url": "{{baseUrl}}/jobs/{{jobId}}" } },
+        {
+          "name": "Mettre à jour une offre",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/jobs/{{jobId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"salaryMax\": 13000\n}" }
+          }
+        },
+        { "name": "Supprimer une offre", "request": { "method": "DELETE", "url": "{{baseUrl}}/jobs/{{jobId}}" } }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        { "name": "Liste des entreprises", "request": { "method": "GET", "url": "{{baseUrl}}/companies?page=1&limit=12" } },
+        {
+          "name": "Créer une entreprise",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/companies",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Atlas Digital\",\n  \"sector\": \"Informatique\",\n  \"city\": \"Casablanca\"\n}" }
+          }
+        },
+        { "name": "Détail d'une entreprise", "request": { "method": "GET", "url": "{{baseUrl}}/companies/{{companyId}}" } },
+        { "name": "Offres d'une entreprise", "request": { "method": "GET", "url": "{{baseUrl}}/companies/{{companyId}}/jobs" } },
+        {
+          "name": "Mettre à jour une entreprise",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/companies/{{companyId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"city\": \"Rabat\"\n}" }
+          }
+        },
+        { "name": "Supprimer une entreprise", "request": { "method": "DELETE", "url": "{{baseUrl}}/companies/{{companyId}}" } }
+      ]
+    },
+    {
+      "name": "Domains",
+      "item": [
+        { "name": "Liste des secteurs", "request": { "method": "GET", "url": "{{baseUrl}}/domains" } },
+        { "name": "Stats d'un secteur", "request": { "method": "GET", "url": "{{baseUrl}}/domains/Informatique" } },
+        { "name": "Offres d'un secteur", "request": { "method": "GET", "url": "{{baseUrl}}/domains/Informatique/jobs" } }
+      ]
+    },
+    {
+      "name": "Cities",
+      "item": [
+        { "name": "Liste des villes", "request": { "method": "GET", "url": "{{baseUrl}}/cities" } },
+        { "name": "Stats d'une ville", "request": { "method": "GET", "url": "{{baseUrl}}/cities/Casablanca" } },
+        { "name": "Offres d'une ville", "request": { "method": "GET", "url": "{{baseUrl}}/cities/Casablanca/jobs" } }
+      ]
+    },
+    {
+      "name": "Trends",
+      "item": [
+        { "name": "Évolution mensuelle", "request": { "method": "GET", "url": "{{baseUrl}}/trends/monthly?months=12" } },
+        { "name": "Secteurs en croissance", "request": { "method": "GET", "url": "{{baseUrl}}/trends/growing-sectors" } },
+        { "name": "Top compétences", "request": { "method": "GET", "url": "{{baseUrl}}/trends/top-skills" } }
+      ]
+    }
+  ]
+}
